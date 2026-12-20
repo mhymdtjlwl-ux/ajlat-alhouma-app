@@ -26,5 +26,24 @@ window.addEventListener('load', async () => {
   } catch(e) { console.log('AdMob', e); }
 });
 </script>
+  <script>
+window.addEventListener('message', async (e) => {
+  if (!e.data || e.data.type !== 'showRewardedAd') return;
+  const frame = document.querySelector('iframe');
+  try {
+    const AdMob = window.Capacitor.Plugins.AdMob;
+    let rewarded = false;
+    const h1 = await AdMob.addListener('onRewardedVideoAdReward', () => { rewarded = true; });
+    const h2 = await AdMob.addListener('onRewardedVideoAdDismissed', async () => {
+      await h1.remove(); await h2.remove();
+      frame.contentWindow.postMessage({type: rewarded ? 'rewardedAdCompleted' : 'rewardedAdFailed'}, '*');
+    });
+    await AdMob.prepareRewardVideoAd({adId: 'ca-app-pub-3940256099942544/5224354917', isTesting: true});
+    await AdMob.showRewardVideoAd();
+  } catch(err) {
+    frame.contentWindow.postMessage({type: 'rewardedAdFailed'}, '*');
+  }
+});
+</script>
 </body>
 </html>
