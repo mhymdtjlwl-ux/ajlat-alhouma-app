@@ -21,7 +21,7 @@ window.addEventListener('load', async () => {
       adSize: 'BANNER',
       position: 'BOTTOM_CENTER',
       margin: 0,
-      isTesting: true
+      isTesting: false
     });
   } catch(e) { console.log('AdMob', e); }
 });
@@ -38,7 +38,7 @@ window.addEventListener('message', async (e) => {
       await h1.remove(); await h2.remove();
       frame.contentWindow.postMessage({type: rewarded ? 'rewardedAdCompleted' : 'rewardedAdFailed'}, '*');
     });
-    await AdMob.prepareRewardVideoAd({adId: 'ca-app-pub-3940256099942544/5224354917', isTesting: true});
+    await AdMob.prepareRewardVideoAd({adId: 'ca-app-pub-4631616787973863/5239762385', isTesting: false});
     await AdMob.showRewardVideoAd();
   } catch(err) {
     frame.contentWindow.postMessage({type: 'rewardedAdFailed'}, '*');
