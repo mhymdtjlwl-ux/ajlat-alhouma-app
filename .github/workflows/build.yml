@@ -15,6 +15,7 @@ jobs:
         run: |
           sed -i 's|</application>|<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-4631616787973863~4995210647"/></application>|' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
+      - run: sed -i -E 's/(targetSdkVersion|compileSdkVersion) = [0-9]+/\1 = 35/' android/variables.gradle && cat android/variables.gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
